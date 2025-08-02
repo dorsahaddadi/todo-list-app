@@ -1,0 +1,128 @@
+.visible {
+    visibility: visible !important;
+}
+
+.hide {
+    display: none !important;
+}
+
+.show {
+    display: block;
+}
+
+.close {
+    transform: translateX(-100%);
+}
+
+.btn-clicked {
+    transition: 0s !important;
+    fill: #269186 !important;
+    color: #269186 !important;
+    background-color: #2daa9e1a !important;
+}
+
+.unclickable {
+    pointer-events: none !important;
+}
+
+.selected {
+    background-color: rgba(209, 209, 209, 0.562) !important;
+}
+
+
+/* Priority Check Marks */
+.priority-1-check-mark {
+    cursor: pointer;
+    border: 2px solid #D84040;
+    border-radius: 50%;
+    margin-right: 1.5em;
+    transition: .5s;
+}
+
+.priority-1-check-mark svg {
+    fill: #D84040;
+    opacity: 0;
+    vertical-align: middle;
+    transition: .5s;
+}
+
+.priority-1-check-mark:hover {
+    background-color: #d840401e;
+}
+
+.priority-1-check-mark:hover svg {
+    opacity: 1;
+}
+
+.priority-1-completed-task {
+    color: #D84040;
+}
+
+.priority-2-check-mark {
+    cursor: pointer;
+    border: 2px solid rgb(241, 159, 7);
+    border-radius: 50%;
+    margin-right: 1.5em;
+    transition: .5s;
+}
+
+.priority-2-check-mark svg {
+    fill: rgb(241, 159, 7);
+    opacity: 0;
+    vertical-align: middle;
+    transition: .5s;
+}
+
+.priority-2-check-mark:hover {
+    background-color: rgba(241, 159, 7, 0.212);
+}
+
+.priority-2-check-mark:hover svg {
+    opacity: 1;
+}
+
+.priority-3-check-mark {
+    cursor: pointer;
+    border: 2px solid rgb(5, 158, 5);
+    border-radius: 50%;
+    margin-right: 1.5em;
+    transition: .5s;
+}
+
+.priority-3-check-mark svg {
+    fill: rgb(5, 158, 5);
+    opacity: 0;
+    vertical-align: middle;
+    transition: .5s;
+}
+
+.priority-3-check-mark:hover {
+    background-color: rgba(5, 158, 5, 0.158);
+}
+
+.priority-3-check-mark:hover svg {
+    opacity: 1;
+}
+
+.priority-4-check-mark {
+    cursor: pointer;
+    border: 2px solid gray;
+    border-radius: 50%;
+    margin-right: 1.5em;
+    transition: .5s;
+}
+
+.priority-4-check-mark svg {
+    fill: gray;
+    opacity: 0;
+    vertical-align: middle;
+    transition: .5s;
+}
+
+.priority-4-check-mark:hover {
+    background-color: rgba(128, 128, 128, 0.205);
+}
+
+.priority-4-check-mark:hover svg {
+    opacity: 1;
+}

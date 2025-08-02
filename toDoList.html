@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link rel="shortcut icon" href="img/favicon/to-do-list-icon-18.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="indexStyle.min.css">
+
+    <!-- Js Link -->
+    <link rel="stylesheet" href="styleJS.css">
+    <script src="toDoList.js" defer></script>
+</head>
+
+<body>
+    <!-- Sign In Prompt Section -->
+    <section class="sign-in-container">
+        <div class="sign-in-box">
+            <h3>Sign In</h3>
+            <p>Hi!</p>
+            <p>Please enter your info.</p>
+            <div class="user-info-input" id="username-input">
+                <input type="text" placeholder="Username">
+                <span>*Please enter your username.</span>
+            </div>
+            <div class="user-info-input" id="email-address-input">
+                <input type="email" placeholder="Email Address">
+                <span>*Please enter a valid email address.</span>
+            </div>
+            <div class="user-info-input" id="age-input">
+                <input type="number" placeholder="Age" min="10">
+            </div>
+            <button id="sign-in-btn">Sign In</button>
+        </div>
+    </section>
+
+    <!-- SideBar Section -->
+    <section class="sidebar">
+        <div class="sidebar-top">
+            <div class="sidebar-header">
+                <p class="sidebar-username"><span></span>'s List</p>
+                <a href="#" class="sidebar-toggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor"
+                        class="bi bi-layout-sidebar" viewBox="0 0 16 16">
+                        <path
+                            d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z" />
+                    </svg>
+                    <span>Open / Close sidebar</span>
+                </a>
+            </div>
+            <div class="add-task">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-plus"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                </svg>
+                <span>Add Task</span>
+            </div>
+            <div class="my-projects-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-inbox"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M4.98 4a.5.5 0 0 0-.39.188L1.54 8H6a.5.5 0 0 1 .5.5 1.5 1.5 0 1 0 3 0A.5.5 0 0 1 10 8h4.46l-3.05-3.812A.5.5 0 0 0 11.02 4zm9.954 5H10.45a2.5 2.5 0 0 1-4.9 0H1.066l.32 2.562a.5.5 0 0 0 .497.438h12.234a.5.5 0 0 0 .496-.438zM3.809 3.563A1.5 1.5 0 0 1 4.981 3h6.038a1.5 1.5 0 0 1 1.172.563l3.7 4.625a.5.5 0 0 1 .105.374l-.39 3.124A1.5 1.5 0 0 1 14.117 13H1.883a1.5 1.5 0 0 1-1.489-1.314l-.39-3.124a.5.5 0 0 1 .106-.374z" />
+                </svg> <span>My Projects</span>
+            </div>
+            <div class="completed-tasks">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-check2"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0" />
+                </svg> Completed
+            </div>
+        </div>
+        <div class="sidebar-bottom">
+            <span class="completed-tasks-counter">You have completed <span id="counter">0</span> tasks</span>
+        </div>
+    </section>
+
+    <!-- Add Tasks Box -->
+    <section class="add-tasks-container">
+        <input type="text" placeholder="Your Task" id="task-input">
+        <input type="text" placeholder="Description" id="task-description">
+
+        <div class="add-tasks-extensions">
+            <div class="task-priority">
+                <a href="#" id="priority-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                        class="bi bi-flag" viewBox="0 0 16 16">
+                        <path
+                            d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001M14 1.221c-.22.078-.48.167-.766.255-.81.252-1.872.523-2.734.523-.886 0-1.592-.286-2.203-.534l-.008-.003C7.662 1.21 7.139 1 6.5 1c-.669 0-1.606.229-2.415.478A21 21 0 0 0 3 1.845v6.433c.22-.078.48-.167.766-.255C4.576 7.77 5.638 7.5 6.5 7.5c.847 0 1.548.28 2.158.525l.028.01C9.32 8.29 9.86 8.5 10.5 8.5c.668 0 1.606-.229 2.415-.478A21 21 0 0 0 14 7.655V1.222z" />
+                    </svg> <span>Priority</span>
+                </a>
+                <div class="task-priority-box">
+                    <div class="priority-level" id="priority-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#D84040"
+                            class="bi bi-flag-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001" />
+                        </svg> <span>Priority 1</span>
+                    </div>
+                    <div class="priority-level" id="priority-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="rgb(241, 159, 7)"
+                            class="bi bi-flag-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001" />
+                        </svg> <span>Priority 2</span>
+                    </div>
+                    <div class="priority-level" id="priority-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="rgb(5, 158, 5)"
+                            class="bi bi-flag-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001" />
+                        </svg> <span>Priority 3</span>
+                    </div>
+                    <div class="priority-level" id="priority-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                            class="bi bi-flag" viewBox="0 0 16 16">
+                            <path
+                                d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001M14 1.221c-.22.078-.48.167-.766.255-.81.252-1.872.523-2.734.523-.886 0-1.592-.286-2.203-.534l-.008-.003C7.662 1.21 7.139 1 6.5 1c-.669 0-1.606.229-2.415.478A21 21 0 0 0 3 1.845v6.433c.22-.078.48-.167.766-.255C4.576 7.77 5.638 7.5 6.5 7.5c.847 0 1.548.28 2.158.525l.028.01C9.32 8.29 9.86 8.5 10.5 8.5c.668 0 1.606-.229 2.415-.478A21 21 0 0 0 14 7.655V1.222z" />
+                        </svg> <span>Priority 4</span>
+                    </div>
+                </div>
+            </div>
+            <div class="task-category">
+                <a href="#" id="category-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-tag"
+                        viewBox="0 0 16 16">
+                        <path d="M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0" />
+                        <path
+                            d="M2 1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 1 6.586V2a1 1 0 0 1 1-1m0 5.586 7 7L13.586 9l-7-7H2z" />
+                    </svg> Category
+                </a>
+                <div class="task-category-box">
+                    <div class="category-label" id="chores-category">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="pink"
+                            class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8" />
+                        </svg> <span>Chores</span>
+                    </div>
+                    <div class="category-label" id="work-category">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="blue"
+                            class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8" />
+                        </svg> <span>Work</span>
+                    </div>
+                    <div class="category-label" id="personal-category">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="green"
+                            class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8" />
+                        </svg> <span>Personal</span>
+                    </div>
+                    <div class="category-label" id="errands-category">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="red"
+                            class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8" />
+                        </svg> <span>Errands</span>
+                    </div>
+                    <div class="category-label" id="other-category">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="orange"
+                            class="bi bi-circle-fill" viewBox="0 0 16 16">
+                            <circle cx="8" cy="8" r="8" />
+                        </svg> <span>Other</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="task-editor">
+            <a href="#" id="cancel-task-btn">Cancel</a>
+            <a href="#" id="add-task-btn">Add Task</a>
+        </div>
+    </section>
+
+    <main>
+        <a href="#" class="sidebar-toggle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor"
+                class="bi bi-layout-sidebar" viewBox="0 0 16 16">
+                <path
+                    d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z" />
+            </svg>
+            <span>Open / Close sidebar</span>
+        </a>
+
+        <!-- My Projects Section -->
+        <section class="my-projects-section">
+            <h2>My Projects</h2>
+            <div class="projects-containers">
+                <div class="category-container" id="chores-category-container">
+                    <h3>CHORES</h3>
+                    <ul id="chores">
+
+                    </ul>
+                </div>
+                <div class="category-container" id="work-category-container">
+                    <h3>WORK</h3>
+                    <ul id="work">
+
+                    </ul>
+                </div>
+                <div class="category-container" id="personal-category-container">
+                    <h3>PERSONAL</h3>
+                    <ul id="personal">
+
+                    </ul>
+                </div>
+                <div class="category-container" id="errands-category-container">
+                    <h3>ERRANDS</h3>
+                    <ul id="errands">
+
+                    </ul>
+                </div>
+                <div class="category-container" id="other-category-container">
+                    <h3>OTHER</h3>
+                    <ul id="other">
+
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Completed Projects Section -->
+        <section class="completed-projects-section">
+            <h2>Completed Projects</h2>
+            <div class="completed-projects-container">
+                <ul id="completed-tasks">
+    
+                </ul>
+            </div>
+        </section>
+    </main>
+
+
+
+</body>
+
+</html>
